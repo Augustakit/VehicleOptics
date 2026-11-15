@@ -1,0 +1,14 @@
+{
+	"Name": "PlaneUniqueCamera",
+	"Authors": [
+		"Janssent",
+		"Augusta",
+		"GLM",
+		"DeepSeek"
+	],
+	"Description": "",
+	"URL": "",
+	"Version": "1.1.0",
+	"HasWebUI": false,
+	"HasVeniceEXT": true
+}

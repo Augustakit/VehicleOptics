@@ -1,0 +1,14 @@
+{
+	"Name": "VehicleOptics_PUC",
+	"Authors": [
+		"Janssent",
+		"Augusta",
+		"GLM",
+		"DeepSeek"
+	],
+	"Description": "Vehicle optics suite: PlaneUniqueCamera camera circuit (entity-registration phase) + VehicleThermal FLIR (load phase). Merged from two standalone mods; replaces both. Do NOT enable together with the other VehicleOptics variant.",
+	"URL": "",
+	"Version": "1.1.0",
+	"HasWebUI": false,
+	"HasVeniceEXT": true
+}
