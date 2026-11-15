@@ -1,173 +1,172 @@
-# VehicleOptics — Camera & Thermal Imaging Suite for Battlefield 3
+# VehicleOptics — 战地3 载具观瞄套件（Venice Unleashed）
 
-A suite of five Venice Unleashed (VU) mods that overhaul vehicle optics in Battlefield 3:
-**third-person camera overhauls** (two control philosophies) and a **full thermal-imaging (FLIR) routing system**.
+一套共五个 Venice Unleashed (VU) 模组，全面改造战地3的载具观瞄：**两种控制流派的第三人称相机改造** + **完整的热成像（FLIR）路由系统**。
 
-Every mod in this suite is **Version 1.1.0**, battle-tested across multiple sessions on dedicated servers, with all blueprint changes verified index-by-index against the vanilla game data (Venice-EBX dump).
+套件内每个模组均为 **Version 1.1.0**，在专用服务器上经历多场次实测，所有蓝图改动均与原版游戏数据（Venice-EBX 转储）逐索引核对。
 
 ---
 
-## ⚠️ INSTALLATION MATRIX — pick EXACTLY ONE per row
+## ⚠️ 安装矩阵 —— 每行只能选一个
 
-| You want | Install **ONE** of these |
+| 你想要 | 安装以下**其一** |
 |---|---|
-| **C-key rear view** + full thermal | `VehicleOptics_PUC` **or** `PlaneUniqueCamera` + `VehicleThermal` |
-| **Hold-RMB flip** + full thermal | `VehicleOptics_RCC` **or** `ReverseChaseCam` + `VehicleThermal` |
+| **C 键后视** + 完整热成像 | `VehicleOptics_PUC` **或** `PlaneUniqueCamera` + `VehicleThermal` |
+| **按住右键翻转** + 完整热成像 | `VehicleOptics_RCC` **或** `ReverseChaseCam` + `VehicleThermal` |
 
-**NEVER install together:**
-- `VehicleOptics_PUC` + `VehicleOptics_RCC` (both erase the same F35B blueprint connection — the second pass kills a signal)
-- A merged mod (`VehicleOptics_*`) + the standalone mods it replaces (e.g. `VehicleOptics_RCC` + `ReverseChaseCam` + `VehicleThermal`)
-
----
-
-## Screenshots
-
-### Reverse view (camera mods)
-
-![Reverse view 1](screenshots/1.png)
-![Reverse view 2](screenshots/2.jpg)
-![Reverse view 3](screenshots/3.jpg)
-![Reverse view 4](screenshots/4.jpg)
-
-### Thermal imaging (FLIR)
-
-![Thermal 1](screenshots/5.png)
-![Thermal 2](screenshots/6.png)
-![Thermal 3](screenshots/7.png)
-![Thermal 4](screenshots/8.png)
-![Thermal 5](screenshots/9.png)
-![Thermal 6](screenshots/10.png)
-![Thermal 7](screenshots/11.png)
-![Thermal 8](screenshots/12.png)
+**绝对禁止同时安装：**
+- `VehicleOptics_PUC` + `VehicleOptics_RCC`（两者都会对 F35B 蓝图同一条连线执行 erase，第二刀会误杀信号）
+- 合并版（`VehicleOptics_*`）与它所替代的独立版（例如 `VehicleOptics_RCC` + `ReverseChaseCam` + `VehicleThermal`）
 
 ---
 
-## The two camera philosophies
+## 截图
 
-| | **C-key lineage** (PlaneUniqueCamera family) | **RMB lineage** (ReverseChaseCam family) |
+### 后视相机（相机模组）
+
+![后视 1](screenshots/1.png)
+![后视 2](screenshots/2.jpg)
+![后视 3](screenshots/3.jpg)
+![后视 4](screenshots/4.jpg)
+
+### 热成像（FLIR）
+
+![热成像 1](screenshots/5.png)
+![热成像 2](screenshots/6.png)
+![热成像 3](screenshots/7.png)
+![热成像 4](screenshots/8.png)
+![热成像 5](screenshots/9.png)
+![热成像 6](screenshots/10.png)
+![热成像 7](screenshots/11.png)
+![热成像 8](screenshots/12.png)
+
+---
+
+## 两种相机流派
+
+| | **C 键流派**（PlaneUniqueCamera 家族） | **右键流派**（ReverseChaseCam 家族） |
 |---|---|---|
-| How to look backwards | Press **C** to cycle to a dedicated rear-view camera (toggles, stays there) | **Hold RMB** to flip the chase camera live (release to snap back) |
-| Mechanism | Extra rear-facing camera added to each seat; the engine's built-in camera cycle handles the rest | Shell-wrapped chase camera + `alternateView` + `TransformSelector` flip matrix wired per vehicle |
-| Crosshair | Direct wiring to the vanilla crosshair proxy | Not/And gate: crosshair auto-hides while flipped |
-| Feels like | A second camera position | A live "rear-view mirror" |
+| 看车尾的方式 | 按 **C** 轮切到专用后视相机（档位式，切过去就停住） | **按住右键**让追逐相机实时翻转（松手弹回） |
+| 实现机制 | 给每个座位追加一台后向相机，其余交给引擎内置相机轮切 | 壳包裹追逐相机 + alternateView + TransformSelector 翻转矩阵逐车接线 |
+| 准星 | 直连原版准星代理 | Not/And 门：翻转期间准星自动隐藏 |
+| 手感 | 多一个机位 | 一个"后视镜" |
 
-Vehicle families covered by both lineages:
-- **Transports / light vehicles** — VDV buggy, RHIB boats, DPV, Growler ITV, quad bike, KLR650, PHOENIX, BARSUK
-- **Helicopters** — AH-6 Little Bird, Z-11w, AH-1Z Viper, Mi-28 Havoc, UH-1Y Venom, KA-60 Kasatka
-- **Main battle tanks** — T-90, M1A2 Abrams
-- **IFVs** — LAV-25, BMP-2, BTR-90 (+ XP5 paradrop variants)
-- **Artillery** — HIMARS, BM-23
-- **AA / mobile gun** — LAV-AD, Tunguska, M1128 Stryker, SPRUT-SD, RHINO
-- **Special** — AAV-7A1, Humvee (armored / TOW / ASRAD), GAZ-3937 Vodnik, Vodnik Phoenix
-- **Jets** — F35B, F/A-18, SU-35, A-10 Thunderbolt, SU-25 (+ XP5 spawn-in-air variants)
-
----
-
-## The five mods in full detail
-
-### 1. `VehicleOptics_PUC` — merged: C-key camera suite + full thermal ⭐ all-in-one
-
-**Camera features** (PlaneUniqueCamera lineage):
-- A rear-view camera (180° flipped placement, FOV 45) added to **every seat's camera pool** of every vehicle in the families listed above — press **C** to cycle into it, press again to cycle out.
-- Per-family crosshair wiring: Or4-pool clone gates on ground vehicles, dual-proxy wiring on jets — the crosshair stays correct in every seat and camera position.
-- F35B special path: chase-camera tuning (FOV 45, roll with target), `SimpleCrosshair` direct edge, rear camera — the F35B behaves like every other jet.
-
-**Thermal features** (full VehicleThermal system):
-- **T-90**: gunner + observer + crew-screen FLIR via an Or-chain — the original mod's bug that silenced the observer is fixed; all three coexist.
-- **M1A2**: gunner FLIR via a free Or4 input (no clobbering).
-- **IFVs** (LAV-25, BMP-2, BTR-90 + XP5 paradrops): FLIR trigger rewiring from camera activation to RMB-trigger.
-- **Attack helicopters** (AH-1Z, Mi-28): pilot RMB-trigger FLIR via the pool's free inputs.
-- **Venom (UH-1Y)**: full pilot + left/right door-gunner FLIR built from scratch, view lock and zoom-while-firing — same experience as attack helicopters.
-- **KA-60 Kasatka**: full Venom-style FLIR suite (pilot + 2 gunners).
-- **Some Vehicles group**: AH-6 / Z-11w pilot + copilot gates (copilot thermal **restored**), Humvee armored, GAZ-3937, M142 HIMARS / BM-23 (3 weapon-screen FLIR), RHINO.
-- **Jets** (F35B, F18, SU-35, A-10, SU-25 + spawn-in-air variants): FLIR pools built per jet.
-- **Gadgets**: EOD bot, SOFLAM FLIR.
-- **Zoom pools**: AC-130 (×2), C-RAM, Centurion, Pantsir — zoom signal rewired to FLIR.
-- **Experience sets**: NoZoom ×15, StaticCamera view locks, PilotAlternateView zoom configs.
-- **Robustness**: nil-guards + pcall on the jet loop; if a map loads the shared FLIR prefab (Tank1pFX) late, affected segments **defer to the registration phase and retry automatically** (air-superiority maps covered).
-
-### 2. `VehicleOptics_RCC` — merged: RMB-flip camera suite + full thermal ⭐ all-in-one
-
-**Camera features** (ReverseChaseCam lineage):
-- Shell-wrapped chase camera + `alternateView` + `TransformSelector` flip matrix on **every vehicle family** listed above — **hold RMB** to flip the view live, release to snap back.
-- Crosshair Not/And gate on every family: the crosshair **auto-hides while flipped** and returns on release.
-- F35B special path: the full flip circuit (shell + selector + gate, +5 components), rear-view camera channel rewired, `erase(112)` verified against EBX.
-
-**Thermal features**: identical to `VehicleOptics_PUC` (see the list above) — same files, same fixes.
-
-### 3. `PlaneUniqueCamera` — standalone: camera only
-
-- C-key rear-camera overhaul for all vehicle families (see the camera feature list of `VehicleOptics_PUC`).
-- Crosshair direct wiring, F35B special path.
-- **No thermal** — pair with `VehicleThermal`.
-
-### 4. `ReverseChaseCam` — standalone: camera only
-
-- Hold-RMB flip overhaul for all vehicle families (see the camera feature list of `VehicleOptics_RCC`).
-- Crosshair gates included.
-- **No thermal** — pair with `VehicleThermal`.
-
-### 5. `VehicleThermal` — standalone: thermal only
-
-- The complete FLIR routing system on its own (see the thermal feature list above).
-- **No camera changes** — pair with either camera mod.
+两种流派覆盖相同的车系：
+- **运载/轻载具** —— VDV 突击车、RHIB 快艇、DPV、Growler ITV、沙滩车、KLR650、PHOENIX、BARSUK
+- **直升机** —— AH-6 小鸟、Z-11w、AH-1Z 蝰蛇、Mi-28 浩劫、UH-1Y 毒液、KA-60 杀人鲸
+- **主战坦克** —— T-90、M1A2
+- **步战车** —— LAV-25、BMP-2、BTR-90（+ XP5 伞降变体）
+- **火炮** —— M142 海玛斯、BM-23
+- **防空/机动炮** —— LAV-AD、通古斯卡、M1128 前锋、SPRUT-SD、RHINO
+- **特种** —— AAV-7A1、悍马（装甲/TOW/ASRAD）、GAZ-3937、Vodnik Phoenix
+- **喷气机** —— F35B、F/A-18、SU-35、A-10、SU-25（+ XP5 空中出生变体）
 
 ---
 
-## Which one should I install?
+## 五个模组详解
 
-- Want everything in one download? → `VehicleOptics_PUC` (C-key) or `VehicleOptics_RCC` (RMB flip).
-- Prefer the original separate mods? → camera standalone + `VehicleThermal`.
-- All five are maintained in lock-step and share the same version number.
+### 1. `VehicleOptics_PUC` — 合并版：C 键相机套件 + 完整热成像 ⭐ 一体化
+
+**相机功能**（PlaneUniqueCamera 流派）：
+- 给上述每个车系的**每个座位的相机轮切池**追加一台后视相机（180° 翻转安放，FOV 45）——按 **C** 切进去，再按切出来。
+- 逐车系准星接线：地面车系 = Or4 池克隆门控；喷气机 = 双准星代理——任何座位、任何相机位置准星都正确。
+- F35B 特殊路径：追逐相机调校（FOV 45、随机体滚转）、`SimpleCrosshair` 直连边、后视相机——F35B 与其它喷气机行为一致。
+
+**热成像功能**（完整 VehicleThermal 系统）：
+- **T-90**：炮手 + 观测手 + 车组屏热成像走 Or 链——修复了原模组"观测手被无声顶掉"的缺陷，三者共存。
+- **M1A2**：炮手热成像走 Or4 空闲引脚（不踩任何已有信号）。
+- **步战车**（LAV-25、BMP-2、BTR-90 + XP5 伞降变体）：FLIR 触发从"相机激活"改写为"右键触发"。
+- **武装直升机**（AH-1Z、Mi-28）：飞行员右键触发热成像，走池的空闲引脚。
+- **毒液（UH-1Y）**：飞行员 + 左右舱门炮手热成像全新搭建，视角锁定 + 开镜变焦——体验与武装直升机看齐。
+- **KA-60 杀人鲸**：毒液式全套热成像（飞行员 + 2 炮手）。
+- **Some Vehicles 组**：AH-6 / Z-11W 飞行员+副驾驶合流门（副驾驶热成像**恢复**）、装甲悍马、GAZ-3937、M142 海玛斯 / BM-23（3 个武器屏热成像）、RHINO。
+- **喷气机**（F35B、F18、SU-35、A-10、SU-25 + 空中出生变体）：逐机搭建 FLIR 池。
+- **配件**：EOD 排爆机器人、SOFLAM 激光指示器热成像。
+- **变焦池**：AC-130（×2）、C-RAM、百夫长、铠甲——变焦信号改写为 FLIR。
+- **体验组**：NoZoom ×15、StaticCamera 视角锁定、PilotAlternateView 变焦配置。
+- **健壮性**：喷气机循环有空值守卫 + pcall；若某图的热成像公共预制件（Tank1pFX）加载偏晚，相关段**自动登记并在注册期补跑**（空域优势图已覆盖）。
+
+### 2. `VehicleOptics_RCC` — 合并版：右键翻转相机套件 + 完整热成像 ⭐ 一体化
+
+**相机功能**（ReverseChaseCam 流派）：
+- 壳包裹追逐相机 + `alternateView` + `TransformSelector` 翻转矩阵，覆盖上述**全部车系**——**按住右键**实时翻转视角，松手弹回。
+- 每个车系都有准星 Not/And 门：**翻转期间准星自动隐藏**，松手恢复。
+- F35B 特殊路径：完整翻转电路（壳 + 选择器 + 准星门，+5 组件）、后视通道改接、`erase(112)` 经 EBX 逐位验证。
+
+**热成像功能**：与 `VehicleOptics_PUC` 完全相同（见上方清单）——同样的文件、同样的修复。
+
+### 3. `PlaneUniqueCamera` — 独立版：纯相机
+
+- 全车系 C 键后视相机改造（功能清单见 `VehicleOptics_PUC` 的相机部分）。
+- 准星直连、F35B 特殊路径。
+- **不含热成像**——配合 `VehicleThermal` 获得完整体验。
+
+### 4. `ReverseChaseCam` — 独立版：纯相机
+
+- 全车系按住右键翻转改造（功能清单见 `VehicleOptics_RCC` 的相机部分）。
+- 含准星门。
+- **不含热成像**——配合 `VehicleThermal`。
+
+### 5. `VehicleThermal` — 独立版：纯热成像
+
+- 独立的完整 FLIR 路由系统（见上方热成像功能清单）。
+- **不改任何相机**——可与任一相机模组搭配。
 
 ---
 
-## Installation
+## 我该装哪个？
 
-1. Download the release zip for the mod you picked (or the mod folder from this repository).
-2. Copy the **whole mod folder** (the one containing `mod.json` and `ext/`) into your server's
-   `…\Battlefield 3\Server\Admin\Mods` directory.
-3. Restart the server. Clients receive the scripts automatically on join.
-4. Verify in the server log — each mod prints its load/register lines
-   (e.g. `[VehicleOptics_RCC] loaded`, `T90 FLIR Connect (observer preserved)`, `Modified Chase Camera for …`).
+- 想一次下齐？→ `VehicleOptics_PUC`（C 键）或 `VehicleOptics_RCC`（右键翻转）。
+- 偏好原来的独立模组？→ 相机独立版 + `VehicleThermal`。
+- 五个模组始终同步维护、共用同一版本号。
 
 ---
 
-## Repository layout
+## 安装步骤
+
+1. 下载想要的模组的 Release zip（或本仓库对应分支的模组文件夹）。
+2. 把**整个模组文件夹**（含 `mod.json` 和 `ext/` 的那个）复制到服务器
+   `…\Battlefield 3\Server\Admin\Mods` 目录。
+3. 重启服务器。客户端进服时自动接收脚本。
+4. 看服务器日志验证——每个模组都会打印装载/注册行
+   （例如 `[VehicleOptics_RCC] loaded`、`T90 FLIR Connect (observer preserved)`、`Modified Chase Camera for …`）。
+
+---
+
+## 本仓库的分支说明
 
 ```
-main     ← code with English comments + this README
-chinese  ← code with Chinese comments + 中文文档（蓝图改动与 main 完全一致）
+main     ← 英文注释代码 + 英文文档
+chinese  ← 中文注释代码 + 中文文档（蓝图改动与 main 完全一致）
 ```
 
-- The two branches contain **identical blueprint changes** — switch branches to pick your comment language.
-- `screenshots/` — in-game pictures used by this README.
-- `LICENSE` — MIT.
+- 两个分支的**蓝图改动完全一致**——按注释语言偏好切换分支即可。
+- `screenshots/` —— 本 README 使用的游戏内截图。
+- `LICENSE` —— MIT 许可。
 
 ---
 
-## What's new in v1.1.0
+## v1.1.0 更新内容
 
-- T90 observer thermal fix (Or-chain: gunner + observer + crew-screen all coexist)
-- Venom / KA-60 transport-helicopter thermal built from scratch (pilot + 2 door gunners, view lock, zoom-while-firing)
-- F35B thermal (pilot) + jet FLIR for the whole jet family
-- Air-superiority / late-loading maps: segments that miss the shared FLIR prefab at load phase **defer and retry at registration phase**
-- F35B controls unified per lineage: PUC family = C-key only; RCC family = RMB flip only (crosshair gate kept)
-- `SimpleCrosshair` nil-guards on every camera circuit (maps without the shared partition no longer break registration)
-- Translation-batch regressions fixed (`VehicleBlueprint` lookups restored), dead code removed
-- `ENABLE_LOGS` is **ON** in this release for easy verification — silence it by setting `local ENABLE_LOGS = false` in each script header.
-
----
-
-## Credits
-
-- [Janssent](https://github.com/J4nssent) — original author of the camera / thermal mods
-- [GLM](https://github.com/zai-org) — AI pair-development (code audit, EBX blueprint verification, bug fixes)
-- [DeepSeek](https://github.com/deepseek-ai) — AI cross-review and compatibility analysis
-- Repository maintained by [Augustusakit](https://github.com/Augustusakit)
+- T90 观测手热成像修复（Or 链：炮手+观测手+车组屏三者共存）
+- 毒液 / KA-60 运输直升机热成像从零搭建（飞行员+双舱炮手、视角锁定、开镜变焦）
+- F35B 飞行员热成像 + 全喷气机家族 FLIR
+- 空域图/公共分区晚加载的图：相关段自动登记并在注册期补跑
+- F35B 键位按流派统一：PUC 家族 = 仅 C 键；RCC 家族 = 仅右键翻转（准星门保留）
+- 全部相机电路的 `SimpleCrosshair` 空值守卫（没有公共分区的图不再炸注册回调）
+- 修复翻译批次引入的回归（`VehicleBlueprint` 查找恢复）、清理死代码
+- 本版本 `ENABLE_LOGS` 为**开启**状态便于验收——每个脚本头部把 `local ENABLE_LOGS = false` 即可静默。
 
 ---
 
-## License
+## 署名
 
-MIT — see [LICENSE](LICENSE).
+- [Janssent](https://github.com/J4nssent) — 相机/热成像模组原作者
+- [GLM](https://github.com/zai-org) — AI 协同开发（代码审计、EBX 蓝图逐项核验、缺陷修复）
+- [DeepSeek](https://github.com/deepseek-ai) — AI 交叉复审与兼容性分析
+- 仓库维护：[Augustusakit](https://github.com/Augustusakit)
+
+---
+
+## 许可
+
+MIT — 见 [LICENSE](LICENSE)。

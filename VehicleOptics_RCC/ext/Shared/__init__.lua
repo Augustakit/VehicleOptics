@@ -8,15 +8,15 @@ local function log(...)
 end
 
 -- ============================================================
--- VehicleOptics_RCC - vehicle optics suite (ReverseChaseCam camera-circuit edition)
--- thermal.lua : VehicleThermal thermal-imaging subsystem (load-time RegisterInstanceLoadHandler)
--- camera/     : ReverseChaseCam camera-circuit subsystem (registration-time Level:RegisterEntityResources)
---               +- config/   per-vehicle-family camera parameters (keys uniformly SCREAMING_SNAKE)
---               +- circuit/  per-vehicle-family camera circuits (the original directory name had a typo, now fixed)
+-- VehicleOptics_RCC —— 载具观瞄套件（ReverseChaseCam 相机电路版）
+-- thermal.lua ：VehicleThermal 热成像子系统（装载期 RegisterInstanceLoadHandler）
+-- camera/     ：ReverseChaseCam 相机电路子系统（注册期 Level:RegisterEntityResources）
+--               ├─ config/   各车系相机参数（键名统一 SCREAMING_SNAKE）
+--               ├─ circuit/  各车系相机电路（原目录名有拼写错误，已修正）
 --               └─ ConnectionHelper.lua
--- Load-time writers always run before registration-time writers (VU level lifecycle); layering avoids index drift.
--- Installation: this mod replaces the original standalone ReverseChaseCam and VehicleThermal mods;
---       never enable it together with the other variant (_RCC/_PUC) (double erase at registration is guaranteed to kill the wrong edges).
+-- 装载期写入者必然先于注册期写入者（VU 关卡生命周期），分层免索引漂移。
+-- 安装：本模组替换原 ReverseChaseCam 与 VehicleThermal 两个独立模组；
+--       禁止与另一版本（_RCC/_PUC）同时启用（注册期双 erase 必杀错边）。
 -- ============================================================
 log('[VehicleOptics_RCC] loading')
 require '__shared/thermal'

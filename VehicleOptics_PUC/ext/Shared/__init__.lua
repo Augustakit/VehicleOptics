@@ -8,15 +8,15 @@ local function log(...)
 end
 
 -- ============================================================
--- VehicleOptics_PUC — vehicle optics suite (PlaneUniqueCamera camera-circuit edition)
--- thermal.lua : VehicleThermal thermal subsystem (load-phase RegisterInstanceLoadHandler)
--- camera/     : PlaneUniqueCamera camera-circuit subsystem (registration-phase Level:RegisterEntityResources)
---               ├─ config/   per-family camera parameters (keys use SCREAMING_SNAKE)
---               ├─ circuit/  per-family camera circuits (the original directory name had a typo, now fixed)
+-- VehicleOptics_PUC —— 载具观瞄套件（PlaneUniqueCamera 相机电路版）
+-- thermal.lua ：VehicleThermal 热成像子系统（装载期 RegisterInstanceLoadHandler）
+-- camera/     ：PlaneUniqueCamera 相机电路子系统（注册期 Level:RegisterEntityResources）
+--               ├─ config/   各车系相机参数（键名统一 SCREAMING_SNAKE）
+--               ├─ circuit/  各车系相机电路（原目录名有拼写错误，已修正）
 --               └─ ConnectionHelper.lua
--- Load-phase writers always run before registration-phase writers (VU level lifecycle), so the layering prevents index drift.
--- Install: this mod replaces the standalone PlaneUniqueCamera and VehicleThermal mods;
---       do NOT enable it together with the other variant (_RCC/_PUC) (double erase at registration will definitely kill the edges).
+-- 装载期写入者必然先于注册期写入者（VU 关卡生命周期），分层免索引漂移。
+-- 安装：本模组替换原 PlaneUniqueCamera 与 VehicleThermal 两个独立模组；
+--       禁止与另一版本（_RCC/_PUC）同时启用（注册期双 erase 必杀错边）。
 -- ============================================================
 log('[VehicleOptics_PUC] loading')
 require '__shared/thermal'

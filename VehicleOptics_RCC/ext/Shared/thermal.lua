@@ -8,11 +8,11 @@ local function log(...)
 end
 
 -- ============================================================
--- Extra Tank1pFX mount for air-superiority maps (original author's approach; the AirSuperiority section of the original file is enabled as-is):
--- Pure air-superiority maps do not load Vehicles/common (the shared partition that contains Tank1pFX), so jets lack the carrier for thermal imaging.
--- This switch force-mounts the XP3 bundles so they exist; the cost is that every map loads these resources.
--- Disabled by default (no extra XP3 resources are mounted, saving slots); set to true when pure air-superiority maps need jet thermal imaging
--- (Cost: every map will load these resources).
+-- 空域图 Tank1pFX 补挂载（原作者方案，原始文件 AirSuperiority 段原样启用）：
+-- 纯空域图不加载 Vehicles/common（Tank1pFX 所在公共分区），喷气机热成像缺载体。
+-- 此开关强制挂载 XP3 包使其存在；代价是所有地图多载这部分资源。
+-- 默认关闭（不额外挂载 XP3 资源，节省槽位）；纯空域图需要喷气机热成像时改为 true
+-- （代价：所有地图都会多载这部分资源）。
 -- ============================================================
 local MOUNT_AIR_BUNDLES = false
 
@@ -38,7 +38,7 @@ Events:Subscribe('Level:RegisterEntityResources', function()
 	if not MOUNT_AIR_BUNDLES then
 		return
 	end
-	-- XP3 registry (for air superiority); silently skip when mounting fails or it is absent on non-target maps
+	-- XP3 注册表（空域优势用）；挂载失败/非目标图上不存在时静默跳过
 	local registryInstance = ResourceManager:SearchForInstanceByGuid(Guid('133F6403-333F-27C6-7C68-19BB4CA87882'))
 	if registryInstance == nil then
 		return
@@ -47,20 +47,20 @@ Events:Subscribe('Level:RegisterEntityResources', function()
 	ResourceManager:AddRegistry(Registry, ResourceCompartment.ResourceCompartment_Game)
 end)
 
---Attack helicopters
+--武装直升机
   --AH1Z
  ResourceManager:RegisterInstanceLoadHandler(Guid('643135EA-6CA7-11DF-B6FA-F715AA601362'), Guid('A676D498-A524-42AD-BE78-72B071D8CD6A'), function(instance)
 	local vehicleBlueprint = VehicleBlueprint(instance)
 	vehicleBlueprint:MakeWritable()
-	--Remove the case where the copilot gets a thermal view without ADS
+	--消除副驾驶未开镜就有热成像视角的情况
 	vehicleBlueprint.propertyConnections[26].sourceFieldId = MathUtils:FNVHash('AlternateViewEnabledOut')
 	vehicleBlueprint.propertyConnections[27].source = nil
 	vehicleBlueprint.propertyConnections[27].target = nil
 
-	--The case where the original outfit is replaced with pilot clothing after the pilot exits the aircraft
+	--在驾驶员下飞机后会将原来的服装替换为飞行员服饰的情况  
 	vehicleBlueprint.eventConnections[41].source = nil
 	vehicleBlueprint.eventConnections[41].target = nil
-	--The case where the original outfit is replaced with pilot clothing after the copilot (gunner) exits the aircraft
+	--在副驾驶（炮手）下飞机后会将原来的服装替换为飞行员服饰的情况
 	vehicleBlueprint.eventConnections[43].source = nil
 	vehicleBlueprint.eventConnections[43].target = nil
 
@@ -71,15 +71,15 @@ end)
 ResourceManager:RegisterInstanceLoadHandler(Guid('89BE53B6-2FF4-11DE-8C23-DAB1D69416DE'), Guid('89BEA1D6-2FF4-11DE-8C23-DAB1D69416DE'), function(instance)
 	local vehicleBlueprint = VehicleBlueprint(instance)
 	vehicleBlueprint:MakeWritable()
-	--Remove the case where the copilot gets a thermal view without ADS
+	--消除副驾驶未开镜就有热成像视角的情况
 	vehicleBlueprint.propertyConnections[28].sourceFieldId = MathUtils:FNVHash('AlternateViewEnabledOut')
 	vehicleBlueprint.propertyConnections[27].source = nil
 	vehicleBlueprint.propertyConnections[27].target = nil
 
-	--The case where the original outfit is replaced with pilot clothing after the copilot (gunner) exits the aircraft
+	--在副驾驶（炮手）下飞机后会将原来的服装替换为飞行员服饰的情况  
 	vehicleBlueprint.eventConnections[40].source = nil
 	vehicleBlueprint.eventConnections[40].target = nil
-	--The case where the original outfit is replaced with pilot clothing after the pilot exits the aircraft
+	--在驾驶员下飞机后会将原来的服装替换为飞行员服饰的情况
 	vehicleBlueprint.eventConnections[42].source = nil
 	vehicleBlueprint.eventConnections[42].target = nil
 
@@ -91,10 +91,10 @@ end)
 ResourceManager:RegisterInstanceLoadHandler(Guid('FD8AB747-FF4D-11DD-A7B1-F7C6DEEC9D32'), Guid('FD8AB748-FF4D-11DD-A7B1-F7C6DEEC9D32'), function(instance)
 	local vehicleBlueprint = VehicleBlueprint(instance)
 	vehicleBlueprint:MakeWritable()
-	--The case where the original outfit is replaced with pilot clothing after the pilot exits the aircraft
+	--在驾驶员下飞机后会将原来的服装替换为飞行员服饰的情况
 	vehicleBlueprint.eventConnections[20].source = nil
 	vehicleBlueprint.eventConnections[20].target = nil
-	--The case where the original outfit is replaced with pilot clothing after the copilot (gunner) exits the aircraft
+	--在副驾驶（炮手）下飞机后会将原来的服装替换为飞行员服饰的情况
 	vehicleBlueprint.eventConnections[22].source = nil
 	vehicleBlueprint.eventConnections[22].target = nil
 
@@ -106,10 +106,10 @@ end)
 ResourceManager:RegisterInstanceLoadHandler(Guid('D78088E5-38B7-11DE-BF1C-984D9AEE762C'), Guid('D780AFF6-38B7-11DE-BF1C-984D9AEE762C'), function(instance)
 	local vehicleBlueprint = VehicleBlueprint(instance)
 	vehicleBlueprint:MakeWritable()
-	--The case where the original outfit is replaced with pilot clothing after the copilot (gunner) exits the aircraft
+	--在副驾驶（炮手）下飞机后会将原来的服装替换为飞行员服饰的情况
 	vehicleBlueprint.eventConnections[20].source = nil
 	vehicleBlueprint.eventConnections[20].target = nil
-	--The case where the original outfit is replaced with pilot clothing after the pilot exits the aircraft
+	--在驾驶员下飞机后会将原来的服装替换为飞行员服饰的情况
 	vehicleBlueprint.eventConnections[22].source = nil
 	vehicleBlueprint.eventConnections[22].target = nil
 
@@ -117,17 +117,17 @@ ResourceManager:RegisterInstanceLoadHandler(Guid('D78088E5-38B7-11DE-BF1C-984D9A
 end)
 
 
---UH-1Y Venom transport helicopter
+--UH-1Y毒液运输直升机
 ResourceManager:RegisterInstanceLoadHandler(Guid('97945D87-011D-11E0-B97C-FC495C335A52'), Guid('0E09B2D0-BA4A-1509-E1D2-949FB0C04DBE'), function(instance)
 	local vehicleBlueprint = VehicleBlueprint(instance)
 	vehicleBlueprint:MakeWritable()
-	--The case where the original outfit is replaced with pilot clothing after the copilot (gunner) exits the aircraft
+	--在副驾驶（炮手）下飞机后会将原来的服装替换为飞行员服饰的情况
 	vehicleBlueprint.eventConnections[24].source = nil
 	vehicleBlueprint.eventConnections[24].target = nil
-	--The case where the original outfit is replaced with pilot clothing after the copilot (gunner) exits the aircraft
+	--在副驾驶（炮手）下飞机后会将原来的服装替换为飞行员服饰的情况
 	vehicleBlueprint.eventConnections[26].source = nil
 	vehicleBlueprint.eventConnections[26].target = nil
-	--The case where the original outfit is replaced with pilot clothing after the pilot exits the aircraft
+	--在驾驶员下飞机后会将原来的服装替换为飞行员服饰的情况
 	vehicleBlueprint.eventConnections[28].source = nil
 	vehicleBlueprint.eventConnections[28].target = nil
 
@@ -135,17 +135,17 @@ ResourceManager:RegisterInstanceLoadHandler(Guid('97945D87-011D-11E0-B97C-FC495C
 end)
 
 
---KA-60 Orca transport helicopter
+--KA-60杀人鲸运输直升机
 ResourceManager:RegisterInstanceLoadHandler(Guid('2C5892FC-37CB-4A4E-92E2-2DD7BAF08A5C'), Guid('B9BAE0F8-72B9-4E1C-B5AD-F9353727C990'), function(instance)
 	local vehicleBlueprint = VehicleBlueprint(instance)
 	vehicleBlueprint:MakeWritable()
-	--The case where the original outfit is replaced with pilot clothing after the pilot exits the aircraft
+	--在驾驶员下飞机后会将原来的服装替换为飞行员服饰的情况
 	vehicleBlueprint.eventConnections[15].source = nil
 	vehicleBlueprint.eventConnections[15].target = nil
-	--The case where the original outfit is replaced with pilot clothing after the copilot (gunner) exits the aircraft
+	--在副驾驶（炮手）下飞机后会将原来的服装替换为飞行员服饰的情况
 	vehicleBlueprint.eventConnections[17].source = nil
 	vehicleBlueprint.eventConnections[17].target = nil
-	--The case where the original outfit is replaced with pilot clothing after the copilot (gunner) exits the aircraft
+	--在副驾驶（炮手）下飞机后会将原来的服装替换为飞行员服饰的情况
 	vehicleBlueprint.eventConnections[19].source = nil
 	vehicleBlueprint.eventConnections[19].target = nil
 
@@ -157,7 +157,7 @@ end)
 ResourceManager:RegisterInstanceLoadHandler(Guid('D07E3830-85FD-4C0E-819E-23640D2B2ECB'), Guid('B3E9860F-EE10-44F3-B4DC-5730BE251159'), function(instance)
 	local vehicleBlueprint = VehicleBlueprint(instance)
 	vehicleBlueprint:MakeWritable()
-	--The case where the original outfit is replaced with pilot clothing after the pilot exits the aircraft
+	--在驾驶员下飞机后会将原来的服装替换为飞行员服饰的情况
 	vehicleBlueprint.eventConnections[59].source = nil
 	vehicleBlueprint.eventConnections[59].target = nil
 
@@ -169,7 +169,7 @@ end)
 ResourceManager:RegisterInstanceLoadHandler(Guid('08D7A80F-BCB4-44FA-8DDF-AE65F096046D'), Guid('CD8C281F-579D-4E7B-BE3D-F206E91407F8'), function(instance)
 	local vehicleBlueprint = VehicleBlueprint(instance)
 	vehicleBlueprint:MakeWritable()
-	--The case where the original outfit is replaced with pilot clothing after the pilot exits the aircraft
+	--在驾驶员下飞机后会将原来的服装替换为飞行员服饰的情况
 	vehicleBlueprint.eventConnections[61].source = nil
 	vehicleBlueprint.eventConnections[61].target = nil
 
@@ -181,7 +181,7 @@ end)
 ResourceManager:RegisterInstanceLoadHandler(Guid('3EABB4EF-4003-11E0-8ACA-C41D37DB421C'), Guid('C81F8757-E6D2-DF2D-1CFE-B72B4F74FE98'), function(instance)
 	local vehicleBlueprint = VehicleBlueprint(instance)
 	vehicleBlueprint:MakeWritable()
-	--The case where the original outfit is replaced with pilot clothing after the pilot exits the aircraft
+	--在驾驶员下飞机后会将原来的服装替换为飞行员服饰的情况
 	vehicleBlueprint.eventConnections[80].source = nil
 	vehicleBlueprint.eventConnections[80].target = nil
 
@@ -192,7 +192,7 @@ end)
 ResourceManager:RegisterInstanceLoadHandler(Guid('99E0A725-E473-4A6C-8421-087F390AABFB'), Guid('4BFFF0CE-40F2-49A6-84C5-549B41D31B8D'), function(instance)
 	local vehicleBlueprint = VehicleBlueprint(instance)
 	vehicleBlueprint:MakeWritable()
-	--The case where the original outfit is replaced with pilot clothing after the pilot exits the aircraft
+	--在驾驶员下飞机后会将原来的服装替换为飞行员服饰的情况
 	vehicleBlueprint.eventConnections[65].source = nil
 	vehicleBlueprint.eventConnections[65].target = nil
 
@@ -204,7 +204,7 @@ end)
 ResourceManager:RegisterInstanceLoadHandler(Guid('76806015-4BE2-11E0-B502-9B84AFF94A89'), Guid('F1FFAE42-B67A-4E4F-2626-3CBF37AE287B'), function(instance)
 	local vehicleBlueprint = VehicleBlueprint(instance)
 	vehicleBlueprint:MakeWritable()
-	--The case where the original outfit is replaced with pilot clothing after the pilot exits the aircraft
+	--在驾驶员下飞机后会将原来的服装替换为飞行员服饰的情况
 	vehicleBlueprint.eventConnections[73].source = nil
 	vehicleBlueprint.eventConnections[73].target = nil
 
@@ -215,7 +215,7 @@ end)
 ResourceManager:RegisterInstanceLoadHandler(Guid('D8A0ED02-46B9-4AE1-8262-2C24995AAED0'), Guid('47F41C2D-CB84-4CC0-876D-CAF912C7AFEA'), function(instance)
 	local vehicleBlueprint = VehicleBlueprint(instance)
 	vehicleBlueprint:MakeWritable()
-	--The case where the original outfit is replaced with pilot clothing after the pilot exits the aircraft
+	--在驾驶员下飞机后会将原来的服装替换为飞行员服饰的情况
 	vehicleBlueprint.eventConnections[64].source = nil
 	vehicleBlueprint.eventConnections[64].target = nil
 
@@ -227,7 +227,7 @@ end)
 ResourceManager:RegisterInstanceLoadHandler(Guid('EB06DA1E-4B21-11E0-AC22-92ED36F00269'), Guid('3F18FCA6-A7D4-D3B5-28E5-44A5CAFFE6BE'), function(instance)
 	local vehicleBlueprint = VehicleBlueprint(instance)
 	vehicleBlueprint:MakeWritable()
-	--The case where the original outfit is replaced with pilot clothing after the pilot exits the aircraft
+	--在驾驶员下飞机后会将原来的服装替换为飞行员服饰的情况
 	vehicleBlueprint.eventConnections[66].source = nil
 	vehicleBlueprint.eventConnections[66].target = nil
 
@@ -237,7 +237,7 @@ end)
 
 --Tank
 
-  --M1A2 (luckily keeps thermal imaging for the driver, copilot and observer)
+  --M1A2（幸运的保留了主驾驶、副驾驶以及观测手的热成像功能）
 ResourceManager:RegisterInstanceLoadHandler(Guid('B069BA89-EECF-11DD-8117-9421284A74E5'), Guid('B06A08AB-EECF-11DD-8117-9421284A74E5'), function(instance)
 	local partition = instance.partition
 
@@ -257,9 +257,9 @@ ResourceManager:RegisterInstanceLoadHandler(Guid('B069BA89-EECF-11DD-8117-942128
 	log('M1A2 FLIR Connect')
 end)
 
-  --T90 (observer thermal fix: In2 of the original FLIR pool D7DCB6B8 is driven by the observer's 06AC4B6C RMB,
-  --     the original mod also added the gunner's 385933AF RMB to In2 - same pin, last write wins, so the observer trigger was suppressed.
-  --     now changed to an Or chain: FLIR = OR(gunner RMB, OR(original two paths)), all three coexist)
+  --T90（观测手热成像修复版：原版 FLIR 池 D7DCB6B8 的 In2 由观测手 06AC4B6C 右键驱动，
+  --     原模组把炮手 385933AF 右键也加到 In2——同引脚后写覆盖，观测手触发被踩。
+  --     现改为 Or 链：FLIR = OR(炮手右键, OR(原版两路))，三方共存）
 ResourceManager:RegisterInstanceLoadHandler(Guid('60106974-DD7D-11DD-A030-B04E425BA11E'), Guid('60106975-DD7D-11DD-A030-B04E425BA11E'), function(instance)
 	local partition = instance.partition
 
@@ -271,13 +271,13 @@ ResourceManager:RegisterInstanceLoadHandler(Guid('60106974-DD7D-11DD-A030-B04E42
 	local vehicleEntity = VehicleEntityData(vehicleBlueprint.object)
 	vehicleEntity:MakeWritable()
 
-	-- Add one more Or stage: In1 = gunner RMB, In2 = original pool output (the original two paths merge here)
+	-- 新增一级 Or：In1 = 炮手右键，In2 = 原版池输出（原版两路由此汇入）
 	local chainOr = OrEntityData()
 	chainOr.realm = Realm.Realm_Client
 	chainOr.isPropertyConnectionTarget = Realm.Realm_Client
 	vehicleEntity.components:add(chainOr)
 
-	-- 1) Gunner RMB -> chainOr.In1
+	-- 1) 炮手右键 → chainOr.In1
 	local gunnerConnection = PropertyConnection()
 	gunnerConnection.source = gunnerCameraComponent
 	gunnerConnection.sourceFieldId = MathUtils:FNVHash('AlternateViewEnabledOut')
@@ -285,7 +285,7 @@ ResourceManager:RegisterInstanceLoadHandler(Guid('60106974-DD7D-11DD-A030-B04E42
 	gunnerConnection.targetFieldId = MathUtils:FNVHash('In1')
 	vehicleBlueprint.propertyConnections:add(gunnerConnection)
 
-	-- 2) Reroute the direct edge from the original pool output to the FLIR toggle into chainOr.In2 (this is the only edge in the whole graph targeting the FLIR toggle pin)
+	-- 2) 原版池输出 → FLIR 的直连边改道到 chainOr.In2（全图中仅此一条边以 FLIR 开关为目标引脚）
 	local flirToggleId = -1110218184
 	local outId = MathUtils:FNVHash('Out')
 	for _, conn in pairs(vehicleBlueprint.propertyConnections) do
@@ -296,7 +296,7 @@ ResourceManager:RegisterInstanceLoadHandler(Guid('60106974-DD7D-11DD-A030-B04E42
 		end
 	end
 
-	-- 3) chainOr.Out -> FLIR toggle
+	-- 3) chainOr.Out → FLIR 开关
 	local chainConnection = PropertyConnection()
 	chainConnection.source = chainOr
 	chainConnection.sourceFieldId = MathUtils:FNVHash('Out')
@@ -309,14 +309,14 @@ end)
 
 
 
---IFVs
+--步战车
   --LAV-25
 ResourceManager:RegisterInstanceLoadHandler(Guid('D124CDD4-FE2A-11DF-BB74-FD1A26B74EE5'), Guid('ADF563C9-28B1-C42B-993E-B2FD40F36078'), function(instance)
 	local vehicleBlueprint = VehicleBlueprint(instance)
 	vehicleBlueprint:MakeWritable()
-	--Remove the case where the copilot gets a thermal view without ADS
+	--消除副驾驶未开镜就有热成像视角的情况
 	vehicleBlueprint.propertyConnections[74].sourceFieldId = MathUtils:FNVHash('AlternateViewEnabledOut')
-	--Remove the case where the driver gets a thermal view without ADS
+	--消除主驾驶未开镜就有热成像视角的情况
 	vehicleBlueprint.propertyConnections[76].sourceFieldId = MathUtils:FNVHash('AlternateViewEnabledOut')
 	vehicleBlueprint.propertyConnections[77].source = nil  --In2
 	vehicleBlueprint.propertyConnections[77].target = nil  --In2
@@ -329,9 +329,9 @@ end)
 ResourceManager:RegisterInstanceLoadHandler(Guid('B791D5BE-5010-49EF-895D-677F5DCE16CB'), Guid('4092E519-1C9F-4243-88AE-E27F4F663E34'), function(instance)
 	local vehicleBlueprint = VehicleBlueprint(instance)
 	vehicleBlueprint:MakeWritable()
-	--Remove the case where the copilot gets a thermal view without ADS
+	--消除副驾驶未开镜就有热成像视角的情况
 	vehicleBlueprint.propertyConnections[74].sourceFieldId = MathUtils:FNVHash('AlternateViewEnabledOut')
-	--Remove the case where the driver gets a thermal view without ADS
+	--消除主驾驶未开镜就有热成像视角的情况
 	vehicleBlueprint.propertyConnections[76].sourceFieldId = MathUtils:FNVHash('AlternateViewEnabledOut')
 	vehicleBlueprint.propertyConnections[77].source = nil  --In2
 	vehicleBlueprint.propertyConnections[77].target = nil  --In2
@@ -345,9 +345,9 @@ end)
 ResourceManager:RegisterInstanceLoadHandler(Guid('AAE95906-AFD4-11DD-84FB-9FA71F68ED5E'), Guid('AAE95907-AFD4-11DD-84FB-9FA71F68ED5E'), function(instance)
 	local vehicleBlueprint = VehicleBlueprint(instance)
 	vehicleBlueprint:MakeWritable()
-	--Remove the case where the copilot gets a thermal view without ADS
+	--消除副驾驶未开镜就有热成像视角的情况
 	vehicleBlueprint.propertyConnections[34].sourceFieldId = MathUtils:FNVHash('AlternateViewEnabledOut')
-	--Remove the case where the driver gets a thermal view without ADS
+	--消除主驾驶未开镜就有热成像视角的情况
 	vehicleBlueprint.propertyConnections[33].sourceFieldId = MathUtils:FNVHash('AlternateViewEnabledOut')
 	vehicleBlueprint.propertyConnections[32].source = nil
 	vehicleBlueprint.propertyConnections[32].target = nil
@@ -359,9 +359,9 @@ end)
 ResourceManager:RegisterInstanceLoadHandler(Guid('DD6BCB51-A4FA-4743-910E-E7B953834089'), Guid('086AFD23-5DD9-430F-9430-B1DAA502DB0F'), function(instance)
 	local vehicleBlueprint = VehicleBlueprint(instance)
 	vehicleBlueprint:MakeWritable()
-	--Remove the case where the copilot gets a thermal view without ADS
+	--消除副驾驶未开镜就有热成像视角的情况
 	vehicleBlueprint.propertyConnections[34].sourceFieldId = MathUtils:FNVHash('AlternateViewEnabledOut')
-	--Remove the case where the driver gets a thermal view without ADS
+	--消除主驾驶未开镜就有热成像视角的情况
 	vehicleBlueprint.propertyConnections[33].sourceFieldId = MathUtils:FNVHash('AlternateViewEnabledOut')
 	vehicleBlueprint.propertyConnections[32].source = nil
 	vehicleBlueprint.propertyConnections[32].target = nil
@@ -373,9 +373,9 @@ end)
 ResourceManager:RegisterInstanceLoadHandler(Guid('22CFC313-4DD1-49E6-B45F-A8B1194105C5'), Guid('F998F5E4-220D-463A-A437-1C18D5C3A19E'), function(instance)
 	local vehicleBlueprint = VehicleBlueprint(instance)
 	vehicleBlueprint:MakeWritable()
-	--Remove the case where the copilot gets a thermal view without ADS
+	--消除副驾驶未开镜就有热成像视角的情况
 	vehicleBlueprint.propertyConnections[72].sourceFieldId = MathUtils:FNVHash('AlternateViewEnabledOut')
-	--Remove the case where the driver gets a thermal view without ADS
+	--消除主驾驶未开镜就有热成像视角的情况
 	vehicleBlueprint.propertyConnections[70].sourceFieldId = MathUtils:FNVHash('AlternateViewEnabledOut')
 	vehicleBlueprint.propertyConnections[71].source = nil
 	vehicleBlueprint.propertyConnections[71].target = nil
@@ -384,15 +384,15 @@ ResourceManager:RegisterInstanceLoadHandler(Guid('22CFC313-4DD1-49E6-B45F-A8B119
 end)
 
 
---AC130 and static AA thermal imaging
+--AC130和固定AA热成像功能
 local zoomVehicleConfigs = {
    --AC130
    ['AC130 Tank'] = { partition = Guid('DE5A1D34-981C-11E1-B304-EDC7D93268C6'), instance =  Guid('561E82B1-FDB8-CE19-B9B5-79CB5B57E94F'), index = 8 },
    ['AC130 25MM'] = { partition = Guid('DE5A1D34-981C-11E1-B304-EDC7D93268C6'), instance =  Guid('561E82B1-FDB8-CE19-B9B5-79CB5B57E94F'), index = 21 },
-   --US static AA "Centurion"
+   --美军固定AA“百夫长”
    ['C-RAM'] = { partition = Guid('5114C378-874C-4883-90B7-8F2EDC0D97FC'), instance =  Guid('19B63F53-5FD5-4A82-9EF8-B43A2243E9D9'), index = 3 },
    ['Centurion_C-RAM_Carrier'] = { partition = Guid('CBBF50EA-33A3-11E0-990F-8A81B775F8D1'), instance =  Guid('D35CA587-79AF-D351-6F65-967794C7F1B7'), index = 3 },
-   --Russian static AA "Pantsir-S1"
+   --俄军固定AA“铠甲s1”
    ['Pantsir'] = { partition = Guid('16DB88EB-7E17-11E0-8BC2-FE5C7E48AEB1'), instance =  Guid('C645317B-45BB-E082-7E5C-918388C22D59'), index = 4 },
 }
 function ModifyZoomVehicle(index, instance)
@@ -411,7 +411,7 @@ end
 
 
 
---Attack helicopter pilot thermal link
+--武直驾驶员热成像链接
 local AtkHelFLIRConfigs = {
 	['AH1Z'] = {
 	partition = Guid('643135EA-6CA7-11DF-B6FA-F715AA601362'),
@@ -463,12 +463,12 @@ end
 
 
 
---Venom thermal (pilot + two door gunner seats; no thermal logic in vanilla, built from scratch with Tank1pFX + dual Or4 pools)
---Load-phase miss fallback (Venom/KA-60 only): both segments build a fresh Tank1pFX FLIR pool;
---if this map loads the Tank1pFX partition AFTER these two vehicles' instances, the load-phase lookup misses (old behavior: skip, whole FLIR segment lost).
---Instead, enqueue and re-run at the registration phase (after everything is loaded; same timing as JetFlirGuids).
---Safety: both segments are pure additions (no erase, no index rewrite), so a registration-phase re-run touches no index-based erase;
---require order guarantees thermal registration-phase subscribers run before the camera circuits (see lua-patterns §13).
+--Venom热成像（飞行员 + 两门舱机炮位；原版无热成像逻辑，全新搭建 Tank1pFX + 双 Or4 池）
+--装载期扑空兜底（Venom/KA-60 专用）：两段的 FLIR 池需现造 Tank1pFX 逻辑；
+--若本图 Tank1pFX 分区在这两车实例之后才加载，装载期会扑空（原做法=直接跳过，热成像整段缺失）。
+--现改为登记待重试，注册期（全部装载完成后，与 JetFlirGuids 同款时机）补跑。
+--安全性：两段均为纯新增（零 erase/零索引改写），注册期补跑不碰索引型 erase；
+--require 序保证 thermal 的注册期订阅先于相机电路执行（见 lua-patterns §13 阶段分层）。
 local PendingFLIRSegs = {}
 local function EnqueueFLIRRetry(func, config, instance, label)
 	table.insert(PendingFLIRSegs, { func = func, config = config, instance = instance, label = label })
@@ -504,7 +504,7 @@ function ModifyVenomFLIR(config, instance)
 	local vehicleEntity = VehicleEntityData(vehicleBlueprint.object)
 	vehicleEntity:MakeWritable()
 
-	-- Tank1pFX logic (deferred to registration-phase retry when the shared partition is not loaded, avoiding nil argument crashes)
+	-- Tank1pFX 逻辑（公共分区未加载时登记注册期兜底，避免 nil 传参崩溃）
 	local prefabContainer = ResourceManager:SearchForDataContainer('Vehicles/common/LogicalPrefabs/Tank1pFX')
 	if prefabContainer == nil then
 		log('Venom FLIR: Tank1pFX container not loaded at load phase, deferred to registration phase')
@@ -516,7 +516,7 @@ function ModifyVenomFLIR(config, instance)
 	logicRef.blueprint = logicBlueprint
 	vehicleEntity.components:add(logicRef)
 
-	-- Pool 1: three seat cameras active -> CameraActive; pool 2: three seat RMB -> FLIR toggle
+	-- 池1：三座位相机激活 → CameraActive；池2：三座位右键 → FLIR 开关
 	local orActive = Or4EntityData()
 	orActive.realm = Realm.Realm_Client
 	orActive.isPropertyConnectionTarget = Realm.Realm_Client
@@ -564,7 +564,7 @@ ResourceManager:RegisterInstanceLoadHandler(VenomFLIR.partition, VenomFLIR.insta
 	ModifyVenomFLIR(VenomFLIR, instance)
 end)
 
---IFV thermal connections
+--步战车热成像连接
 local IFVFLIRConfigs = {
 	['LAV-25'] =
 	{ partition = Guid('D124CDD4-FE2A-11DF-BB74-FD1A26B74EE5'),
@@ -618,9 +618,9 @@ end
 
 
 
---Thermal connections for some vehicles
+--部分载具热成像连接功能
 local FLIRConnectionConfigs = {
-	--Scout helicopter (the pilot can enable thermal view by right-clicking, but the copilot's observer thermal was broken)
+	--侦察直升机（主驾驶点击鼠标右键即可开启热成像视角，但副驾驶的观测热成像功能却被破坏了）
     ['AH6'] = {
         partition = Guid('FD8AB747-FF4D-11DD-A7B1-F7C6DEEC9D32'),
         instance = Guid('FD8AB748-FF4D-11DD-A7B1-F7C6DEEC9D32'),
@@ -633,45 +633,45 @@ local FLIRConnectionConfigs = {
         pilots = Guid('D780B025-38B7-11DE-BF1C-984D9AEE762C'),
         veLogics = Guid('20438013-5978-4BD9-A244-E0C742834B1C'),
     },
-	--Copilot thermal imaging for some ground vehicles
+	--部分地面载具的副驾驶热成像功能
     ['AAV-7V1'] = {
         partition = Guid('F0530CEB-5F63-11E0-858A-FC3FD696384C'),
         instance = Guid('1E8653E6-11A0-DF93-C808-E48351D2F578'),
         pilots = Guid('EC478588-8869-4E6B-BC54-209AFDB118B6'),
         veLogics = Guid('AD374D48-B29E-4F2E-B80C-F8E8E0FDBD40'),
     },
-	--M1114 Humvee
+	--M1114悍马
     ['Humvee'] = {
         partition = Guid('611F48A3-0919-11E0-985D-C512734E48AF'),
         instance = Guid('D1B516CA-6119-F025-C923-1B0700B6AEBA'),
         pilots = Guid('77BDC1CD-5426-4629-BAB7-EC4755146E13'),
         veLogics = Guid('FC1BED82-3985-4C2F-85C0-1AE487B01BD5'),
     },
-    --GAZ-3937 Vodnik
+    --GAZ-3937沃德尼克
     ['GAZ-3937'] = {
         partition = Guid('B9E8F531-DF6E-4221-BD32-A8D15CB2E8C8'),
         instance = Guid('98E5B9BF-0B68-4AF0-A20D-1A23D6B6BF8B'),
         pilots = Guid('F44EB7BA-155F-4026-BEF8-3240D1486D98'),
         veLogics = Guid('15D78034-0943-4F8E-867A-6A51580DD83B'),
     },
-    --M142 HIMARS (note: self-propelled artillery must select the 3X zoom in the customization screen to use thermal imaging)
+    --M142海马斯（需要注意的是，自行火炮需要在自定义界面选择3X视野才可以使用热成像功能）
     ['M142'] = {
         partition = Guid('ECE82307-9454-11E1-9418-9BD47D974A22'),
         instance = Guid('04331C0E-9651-8073-E772-2010E5ACF88D'),
         pilots = Guid('7E1EC83F-A480-416A-BC9F-C72A0092BACE'),
         veLogics = Guid('8E9B1B5D-3001-4797-9A4C-03BB81B3BDE9'),
-        -- Artillery ADS state = output of the original zoom Or4 pool (OR of AltViewEnabledOut from the three weapon cameras)
+        -- 火炮开镜状态 = 原版变焦 Or4 池（三台武器相机 AltViewEnabledOut 的 OR）输出
         zoomPool = Guid('D6F1A4BB-341E-4D7C-8325-C57E793DAF64'),
-        -- Three weapon-station cameras (AGM/TOW/AA) - the original CameraActive pool only takes the first two, so OR in the third manually
+        -- 三台武器屏相机（AGM/TOW/防空）——原版 CameraActive 池只收前两台，第三台要自己 OR 进来
         cams = { Guid('7E1EC83F-A480-416A-BC9F-C72A0092BACE'), Guid('2C286A88-A5D6-4E14-9195-A8206A49BDC0'), Guid('1A916F02-1B9B-4BD3-A904-B14AEF206AF3') },
     },
-	--BM-23 (note: self-propelled artillery must select the 3X zoom in the customization screen to use thermal imaging)
+	--BM-23（需要注意的是，自行火炮需要在自定义界面选择3X视野才可以使用热成像功能）
     ['BM-23'] = {
         partition = Guid('65CE090F-3CFC-11E1-BDB2-A81058AAD7AA'),
         instance = Guid('C3F3DE57-2E0F-F4BD-0C18-B95E7C5E0515'),
         pilots = Guid('9FBF3AB2-9C7E-431C-990D-AD3ED23D9A54'),
         veLogics = Guid('37DB7035-D1EF-433C-9B52-7333CE1A0171'),
-        -- Artillery ADS state = output of the original zoom Or4 pool (OR of AltViewEnabledOut from the three weapon cameras)
+        -- 火炮开镜状态 = 原版变焦 Or4 池（三台武器相机 AltViewEnabledOut 的 OR）输出
         zoomPool = Guid('838BC72E-8F4C-4BA7-9AC0-767D1859D961'),
         cams = { Guid('9FBF3AB2-9C7E-431C-990D-AD3ED23D9A54'), Guid('275C9351-31A2-44E8-A84F-FD6F1B94EFA8'), Guid('C1AAFC29-9A52-47AE-8859-027A1D0A4F0E') },
     },
@@ -693,12 +693,12 @@ function ModifyFLIRConnection(config, instance)
 
 	local flirEnabledConnection = PropertyConnection()
 	if config.zoomPool then
-		-- Artillery: ADS state = Out of the original zoom Or4 pool (OR of RMB from the three weapon-station cameras), drives FLIR directly
+		-- 火炮：开镜状态 = 原版变焦 Or4 池的 Out（三台武器屏相机右键的 OR），直接驱动 FLIR
 		local zoomPool = Or4EntityData(partition:FindInstance(config.zoomPool))
 		flirEnabledConnection.source = zoomPool
 		flirEnabledConnection.sourceFieldId = MathUtils:FNVHash('Out')
 	else
-		-- Other ground vehicles: a single pilot camera RMB drives FLIR
+		-- 其余地面车：单台飞行员相机右键驱动 FLIR
 		flirEnabledConnection.source = pilotCameraComponent
 		flirEnabledConnection.sourceFieldId = MathUtils:FNVHash('AlternateViewEnabledOut')
 	end
@@ -707,7 +707,7 @@ function ModifyFLIRConnection(config, instance)
 	vehicleBlueprint.propertyConnections:add(flirEnabledConnection)
 
 	if config.zoomPool then
-		-- Artillery: build a CameraActive gate (the original aggregate pool only includes the AGM/TOW cameras; the AA camera is not in it -> AA-screen thermal stays off)
+		-- 火炮：自建 CameraActive 门（原版汇总池只收 AGM/TOW 两台相机，防空相机不在池里 → 防空屏热成像不亮）
 		local vehicleEntity = VehicleEntityData(vehicleBlueprint.object)
 		vehicleEntity:MakeWritable()
 		local activeGate = Or4EntityData()
@@ -748,16 +748,16 @@ for id, config in pairs(FLIRConnectionConfigs) do
 end
 
 
---AH6/Z-11W copilot observer thermal restore (verified semantics: after the observer presses 2 to switch to the laser designator, the black-and-white thermal only appears after opening the right scope (RMB zoom view);
---"Designator camera active" alone does not mean thermal. The vanilla FLIR trigger = camera RMB signal AlternateViewEnabledOut:
---AH6 = designator camera 193C1C00, Z-11W = copilot camera 21BB953F. The pilot direct edges in the Some Vehicles section overwrote them by writing later -
---Add a merge gate: the gate output is written last -> FLIR = OR(pilot RMB, designator/copilot camera RMB).)
+--AH6/Z-11W 副驾驶观测热成像恢复（实测语义：观测手按 2 键切到镭射设计器后，**再开右镜（右键变焦视角）**才出黑白热成像；
+--"设计器相机激活"本身不等于热成像。原版 FLIR 触发者 = 相机右键信号 AlternateViewEnabledOut：
+--AH6 = 设计器相机 193C1C00、Z-11W = 副驾驶相机 21BB953F。Some Vehicles 段的飞行员直连边后写覆盖了它们——
+--补合流门：门输出最后写入 → FLIR = OR(飞行员右键, 设计器/副驾驶相机右键)。）
 local CopilotRestoreConfigs = {
 	['AH6'] = {
 		partition = Guid('FD8AB747-FF4D-11DD-A7B1-F7C6DEEC9D32'),
 		instance = Guid('FD8AB748-FF4D-11DD-A7B1-F7C6DEEC9D32'),
 		pilotCam = Guid('15AB2B38-FF4E-11DD-A7B1-F7C6DEEC9D32'),
-		-- Designator camera: activated when the observer presses 2 to switch to the laser designator; only its own RMB (open right scope) drives FLIR
+		-- 设计器相机：观测手按 2 键切镭射设计器后激活；它自己的右键（开右镜）才驱动 FLIR
 		copilotCam = Guid('193C1C00-37FE-41E8-A125-D49AE175111C'),
 		veLogic = Guid('A6B73A14-22C6-4127-88ED-BAE67E045F40'),
 	},
@@ -780,7 +780,7 @@ function ModifyCopilotRestore(config, instance)
 	local vehicleEntity = VehicleEntityData(vehicleBlueprint.object)
 	vehicleEntity:MakeWritable()
 
-	-- Two merge gates (with realm; this section's handler registers later -> gate edges are written last)
+	-- 两个合流门（带 realm；本段处理器注册在后 → 门边最后写入）
 	local gateActive = Or4EntityData()
 	gateActive.realm = Realm.Realm_Client
 	gateActive.isPropertyConnectionTarget = Realm.Realm_Client
@@ -790,7 +790,7 @@ function ModifyCopilotRestore(config, instance)
 	gateFlir.isPropertyConnectionTarget = Realm.Realm_Client
 	vehicleEntity.components:add(gateFlir)
 
-	-- The active signal only feeds CameraActive (HUD/crosshair) and does not drive FLIR
+	-- 激活信号只用于 CameraActive（HUD/准星），不驱动 FLIR
 	local seatPairs = {
 		{ pilotCam, 'In1' },
 		{ copilotCam, 'In2' },
@@ -836,7 +836,7 @@ for id, config in pairs(CopilotRestoreConfigs) do
 end
 
 
---KA-60 Orca thermal (pilot + two door gunner seats; same dual Or4 pools as Venom + new Tank1pFX - the author's preserved intent, formally completed)
+--KA-60杀人鲸热成像（飞行员 + 两门舱机炮位；Venom 同款双 Or4 池 + 新 Tank1pFX——作者保留意图正式补建）
 local KA60FLIR = {
 	partition = Guid('2C5892FC-37CB-4A4E-92E2-2DD7BAF08A5C'),
 	instance = Guid('B9BAE0F8-72B9-4E1C-B5AD-F9353727C990'),
@@ -913,15 +913,15 @@ ResourceManager:RegisterInstanceLoadHandler(KA60FLIR.partition, KA60FLIR.instanc
 	ModifyKA60FLIR(KA60FLIR, instance)
 end)
 
---Thermal connections for some gadgets
+--部分附件热成像连接
 local GadgetsFLIRConfigs = {
-	--EOD robot
+	--排爆机器人
 	['EOD'] = {
 	partition = Guid('269BB4A2-0DC3-11E0-B817-B1885439A6BF'),
 	instance = Guid('6CA1F97D-5E4F-D411-DDC2-974E1E2133A5'),
 	pilots = Guid('A2F7EC6F-2230-491A-BC0F-91050CA270EA'),
 	veLogics = Guid('A458A861-977E-4724-9929-FC3A71C41DDF'),},
-	--Laser designator
+	--雷射指示器
 	['SOFLAM'] = {
 	partition = Guid('7432AA7D-1802-11E0-8BA5-9B1E2E41035E'),
 	instance = Guid('2A644984-ADB6-AD04-0534-C11BB4BEB91D'),
@@ -951,7 +951,7 @@ for id, config in pairs(GadgetsFLIRConfigs) do
     end)
 end
 
---The following sections adjust the copilot's ADS view and UI; the default was 3X zoom but, for various considerations, it has been changed to 1X)
+--以下这些段是副驾驶开镜后的视角以及UI调整，默认3倍视野，为各种考虑，现已经调为1倍镜）
 local NoZoomVehicleConfigs = {
     ['M1A2'] = { partition = Guid('B069BA89-EECF-11DD-8117-9421284A74E5'), instance = Guid('B06A096D-EECF-11DD-8117-9421284A74E5'), meshOffsetz = 0.3700000047683716 },--0.9779999852180481
     ['T90'] = { partition = Guid('60106974-DD7D-11DD-A030-B04E425BA11E'), instance = Guid('6BA00DB1-C4E1-4598-AD56-84CFBDC55FE6'), meshOffsetz = 0.3700000047683716 },--0.9779999852180481
@@ -963,8 +963,8 @@ local NoZoomVehicleConfigs = {
     ['AAV-7V1'] = { partition = Guid('F0530CEB-5F63-11E0-858A-FC3FD696384C'), instance = Guid('5F22F8A9-F01F-40D4-9709-79BEE9D9C12E'), meshOffsetz = 0.3700000047683716 },--0.9779999852180481
     ['Humvee'] = { partition = Guid('611F48A3-0919-11E0-985D-C512734E48AF'), instance = Guid('D23478FF-8893-465C-9899-BE3EBDA7D8DD'), meshOffsetz = 0.3700000047683716 },--0.9779999852180481
     ['GAZ-3937'] = { partition = Guid('B9E8F531-DF6E-4221-BD32-A8D15CB2E8C8'), instance = Guid('D42C2061-7F3A-4068-9D40-A4AD649DAFCB'), meshOffsetz = 0.3700000047683716 },--0.9779999852180481
-    ['M142'] = { partition = Guid('ECE82307-9454-11E1-9418-9BD47D974A22'), instance = Guid('3D3AF465-6068-497F-A3C6-45FAA8032428'), meshOffsetz = 0.4000000059604645, fieldOfView = 20 },--1.0579999685287476 artillery ADS restored to 3x
-    ['BM-23'] = { partition = Guid('65CE090F-3CFC-11E1-BDB2-A81058AAD7AA'), instance = Guid('AEC2F1C1-FD1B-4732-93FE-99D31B32936B'), meshOffsetz = 0.4000000059604645, fieldOfView = 20 },--1.0579999685287476 artillery ADS restored to 3x
+    ['M142'] = { partition = Guid('ECE82307-9454-11E1-9418-9BD47D974A22'), instance = Guid('3D3AF465-6068-497F-A3C6-45FAA8032428'), meshOffsetz = 0.4000000059604645, fieldOfView = 20 },--1.0579999685287476 火炮开镜恢复3x
+    ['BM-23'] = { partition = Guid('65CE090F-3CFC-11E1-BDB2-A81058AAD7AA'), instance = Guid('AEC2F1C1-FD1B-4732-93FE-99D31B32936B'), meshOffsetz = 0.4000000059604645, fieldOfView = 20 },--1.0579999685287476 火炮开镜恢复3x
     ['RHINO'] = { partition = Guid('193D1786-EC47-11E1-891F-82DA7A0DD2F4'), instance = Guid('E699ACAF-7BCD-4295-A2CE-ADB5B6AE8953'), meshOffsetz = 0.3700000047683716 },--1.0579999685287476
     ['Humvee-ASRAD'] = {partition = Guid('F7C250D2-ECEB-481F-A130-D91FE8B693E0'), instance = Guid('CCC67712-B0D7-419E-B3E4-0D179EC33A88'), meshOffsetz = 0.3700000047683716}, --0.9779999852180481
     ['VodnikPhoenix'] = {partition = Guid('4DBB5F24-30D5-4CF1-819B-D6E95561D62F'), instance = Guid('D02D64FA-17D1-45A2-A85F-3F3C7F3147F1'), meshOffsetz = 0.3700000047683716}, --0.9779999852180481
@@ -973,11 +973,11 @@ local NoZoomVehicleConfigs = {
 function ModifyNoZoomVehicle(config, instance)
     local alternateCameraViewData = AlternateCameraViewData(instance)
     alternateCameraViewData:MakeWritable()
-    -- Default 1x (50) for all; artillery gets 20 (3x) separately, so RMB ADS gives 3x zoom + thermal
+    -- 默认统一 1x（50）；火炮单独给 20（3x），右键开镜即三倍 + 热成像
     alternateCameraViewData.fieldOfView = config.fieldOfView or 50
     alternateCameraViewData.meshOffset.z = config.meshOffsetz
     if config.fieldOfView then
-        -- Under 3x artillery zoom the crosshair no longer scales up with ADS (the vanilla CrosshairScaleMax=5 makes the crosshair huge)
+        -- 火炮 3x 视野下准心不再随开镜放大（原版 CrosshairScaleMax=5 会导致准心巨大）
         alternateCameraViewData.hud.crosshairScaleMin = 1.0
         alternateCameraViewData.hud.crosshairScaleMax = 1.0
     end
@@ -993,7 +993,7 @@ end
 
 
 
---Fixed aircraft view
+--飞机固定视角
 local StaticCameraZoomConfigs = {
 	['AH1Z'] = { partition = Guid('643135EA-6CA7-11DF-B6FA-F715AA601362'),instance = Guid('549AF5DF-BB5F-4B89-9EF7-79FD8B772F78'),},
 	['AH6'] = { partition = Guid('FD8AB747-FF4D-11DD-A7B1-F7C6DEEC9D32'),instance = Guid('15AB2B39-FF4E-11DD-A7B1-F7C6DEEC9D32'),},
@@ -1012,7 +1012,7 @@ local StaticCameraZoomConfigs = {
 function ModifyStaticCameraZoom(instance)
 	local pilotCameraData = StaticCameraData(instance)
 	pilotCameraData:MakeWritable()
-	-- Remove freelook from alternate view(removes mouse free-look and fixes the view)
+	-- Remove freelook from alternate view(以下这段移除鼠标自由拖动视角并且固定视角)
 	pilotCameraData.yawSensitivityZoomed = 0
 	pilotCameraData.pitchSensitivityZoomed = 0
     log('Modified StaticCamera to FLIR')
@@ -1043,9 +1043,9 @@ local PilotAlternateViewZoomConfigs = {
 function ModifyPilotAlternateViewZoom(instance)
 	local pilotAlternateView = AlternateCameraViewData(instance)
 	pilotAlternateView:MakeWritable()
-    -- Enable toggle behaviour between views(bind the pilot's thermal toggle key to RMB)
+    -- Enable toggle behaviour between views(将驾驶员的热成像开启键绑定鼠标右键)
 	pilotAlternateView.toggleViewChange = true
-    --Remove input restriction from alternate view(remove the input restriction while in thermal view)
+    --Remove input restriction from alternate view(取消热成像视角时的输出限制)
 	pilotAlternateView.inputSuppression.suppressVehicleInput:clear()
     log('Modified PilotAlternateView to FLIR')
 end
@@ -1054,7 +1054,7 @@ for id, config in pairs(PilotAlternateViewZoomConfigs) do
 	ResourceManager:RegisterInstanceLoadHandler(config.partition, config.instance, ModifyPilotAlternateViewZoom)
 end
 
---Jet and XP5 AA thermal imaging
+--Jet和 XP5 AA的热成像
 local JetFlirGuids = {
     ['F18'] = {
         partition = Guid('3EABB4EF-4003-11E0-8ACA-C41D37DB421C'),
@@ -1097,7 +1097,7 @@ local JetFlirGuids = {
 
 Events:Subscribe('Level:RegisterEntityResources', function()
 	for id, guids in pairs(JetFlirGuids) do
-		-- One failure does not break the whole loop
+		-- 单条失败不拖垮整个循环
 		local ok, err = pcall(ModifyJetFLIR, guids, id)
 		if not ok then log('ModifyJetFLIR error (' .. id .. '): ' .. tostring(err)) end
 	end
@@ -1119,7 +1119,7 @@ function ModifyJetFLIR(guids, id)
     -- Add the Tank1pFX logic blueprint to the vehicle
     local prefabContainer = ResourceManager:SearchForDataContainer('Vehicles/common/LogicalPrefabs/Tank1pFX')
     if prefabContainer == nil then
-        -- Skip when the shared partition is not loaded (pure air maps) to avoid nil argument crashes
+        -- 公共分区未加载（纯空中图）时跳过，避免 nil 传参崩溃
         log('ModifyJetFLIR: Tank1pFX container not loaded, skipped ' .. id)
         return
     end
@@ -1150,7 +1150,7 @@ function ModifyJetFLIR(guids, id)
     log('Added FLIR to ' .. id)
 end
 
---Enable this option if you want to play the XP5 jets
+--如果你想玩XP5的jet，请开启此选项
 --[[Events:Subscribe('Level:LoadResources', function()
 	ResourceManager:MountSuperBundle('xp3chunks')
 	ResourceManager:MountSuperBundle('levels/xp3_alborz/xp3_alborz')

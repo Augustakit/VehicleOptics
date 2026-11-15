@@ -167,7 +167,7 @@ function ModifyF35Camera(vehicleBlueprint)
  chasecamera:MakeWritable()
  chasecamera.shouldRollWithTarget = true
 
- -- RMB flip circuit (isomorphic to the config path): shell wraps the chase camera + alternateView + TransformSelector
+ -- 右键翻转电路（与 config 路径同构）：shell 包裹追逐相机 + alternateView + TransformSelector
  local newParentPartComponent = PartComponentData()
  newParentPartComponent.isPropertyConnectionTarget = Realm.Realm_Client
  newParentPartComponent.components:add(chaseCameraComponent)
@@ -204,7 +204,7 @@ function ModifyF35Camera(vehicleBlueprint)
  local crosshairLogicObject = LogicReferenceObjectData()
  crosshairLogicObject.blueprint = logicPrefaBlueprint
  vehicleEntity.components:add(crosshairLogicObject)
--- Crosshair gate: 3p active AND not flipped -> show (isomorphic to the config path)
+-- 准星门：3p 激活 且 未在翻转 → 显示（与 config 路径同构）
 local notEntity = NotEntityData()
 notEntity.realm = Realm.Realm_Client
 notEntity.isPropertyConnectionTarget = Realm.Realm_Client

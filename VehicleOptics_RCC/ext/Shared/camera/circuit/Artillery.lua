@@ -123,7 +123,7 @@ function ModifyArtilleryBlueprint(vehicleBlueprint, config)
     notEntity, 'Out',
     andEntity, 'In2' )
 
-  -- Only run erase when ERASE_INDEX is configured (BM23 has this removed: its blueprint has no crosshair edge to erase)
+  -- 仅当配置了 ERASE_INDEX 时才执行 erase（BM23 已取消该项：其蓝图无准星边可删）
   if config.ERASE_INDEX then
     vehicleBlueprint.propertyConnections:erase(config.ERASE_INDEX)
   end

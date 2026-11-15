@@ -42,7 +42,7 @@ return {
     },
      CHASECAMERA_INDEX = 2,
     AlTERNATEVIEW = 55,
-    -- ERASE_INDEX = 56,  -- Removed: BM23 blueprint has no 3pCrosshair edge; erase(56) actually killed the vanilla chase-camera-to-FLIR-pool-In2 link (EBX audit)
+    -- ERASE_INDEX = 56,  -- 已移除：BM23 蓝图中不存在 3pCrosshair 准星边，erase(56) 实际误杀追逐相机→FLIR 池 In2 的原版连线（EBX 审计 2026-11-08）
     Or_ClONE = 28,
 
    REVERSED_TRANSFORM = LinearTransform( --Reverse view data

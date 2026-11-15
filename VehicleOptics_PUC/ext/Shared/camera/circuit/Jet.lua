@@ -121,7 +121,7 @@ function ModifyF35Camera(vehicleBlueprint)
  chasecamera:MakeWritable()
  chasecamera.shouldRollWithTarget = true
 
--- Crosshair direct edge (restored original PUC form): chase camera active -> SimpleCrosshair proxy 3pCrosshair; rear camera cycles via the engine C-key camera pool
+-- 准星直连（恢复原版 PUC 形态）：追逐相机激活 → SimpleCrosshair 代理 3pCrosshair；后视相机经引擎 C 键轮切池
  local crosshairContainer = ResourceManager:SearchForDataContainer('Vehicles/common/SimpleCrosshair')
  if crosshairContainer == nil then
  	log('SimpleCrosshair container not loaded, F35 camera skipped')
