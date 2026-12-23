@@ -144,6 +144,12 @@ chinese  ← code with Chinese comments + 中文文档（蓝图改动与 main �
 - `screenshots/` — in-game pictures used by this README.
 - `LICENSE` — MIT.
 
+### Code structure: camera circuits
+
+- **`ReverseChaseCam`** — `ext/Shared/Config/*.lua` holds the pure per-vehicle data; `ext/Shared/Doucument/*Cam.lua` holds the circuit logic; `ext/Shared/VehicleConfigRunner.lua` is the shared registration-phase loop.
+- **`VehicleOptics_RCC` / `VehicleOptics_PUC`** — `ext/Shared/camera/config/*.lua` holds the data, `ext/Shared/camera/circuit/*.lua` holds the circuit logic, `ext/Shared/camera/VehicleConfigRunner.lua` is the shared loop, and `ext/Shared/thermal.lua` is the thermal subsystem.
+- `VehicleConfigRunner.Run(configs, modifier)` walks a config table, finds each vehicle partition, creates its `VehicleBlueprint`, and calls the family `Modify…` function. It removes copied loops only; configuration keys, blueprint edits, and runtime ordering are unchanged.
+
 ---
 
 ## What's new in v1.1.0
@@ -155,6 +161,7 @@ chinese  ← code with Chinese comments + 中文文档（蓝图改动与 main �
 - F35B controls unified per lineage: PUC family = C-key only; RCC family = RMB flip only (crosshair gate kept)
 - `SimpleCrosshair` nil-guards on every camera circuit (maps without the shared partition no longer break registration)
 - Translation-batch regressions fixed (`VehicleBlueprint` lookups restored), dead code removed
+- Shared `VehicleConfigRunner` removes repeated registration-phase loops in the three camera mods (ReverseChaseCam 7, VehicleOptics_RCC 7, VehicleOptics_PUC 6), with no behavioral or blueprint change
 - `ENABLE_LOGS` is **ON** in this release for easy verification — silence it by setting `local ENABLE_LOGS = false` in each script header.
 
 ---

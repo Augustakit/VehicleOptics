@@ -8,16 +8,11 @@ local function log(...)
 end
 
 
+local VehicleConfigRunner = require('__shared/camera/VehicleConfigRunner')
 local VEHICLE_CONFIG = require('__shared/camera/config/ArmoredVehicle')
 
 Events:Subscribe('Level:RegisterEntityResources', function()
-  for _, config in pairs(VEHICLE_CONFIG) do
-    local partition = ResourceManager:FindDatabasePartition(config.PARTITION_GUID)
-    if partition ~= nil then
-      local vehicleBlueprint = VehicleBlueprint(partition.primaryInstance)
-      ModifyArmoredVehicleBlueprint(vehicleBlueprint, config)
-    end
-  end
+  VehicleConfigRunner.Run(VEHICLE_CONFIG, ModifyArmoredVehicleBlueprint)
 end)
 
 

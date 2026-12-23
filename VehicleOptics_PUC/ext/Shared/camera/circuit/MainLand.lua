@@ -9,17 +9,12 @@ end
 
 local ConnectionHelper = require('__shared/camera/ConnectionHelper')
 
+local VehicleConfigRunner = require('__shared/camera/VehicleConfigRunner')
 local VEHICLE_CONFIG = require('__shared/camera/config/MainLand')
 
 
 Events:Subscribe('Level:RegisterEntityResources', function()
-  for _, config in pairs(VEHICLE_CONFIG) do
-    local partition = ResourceManager:FindDatabasePartition(config.PARTITION_GUID)
-    if partition ~= nil then
-      local vehicleBlueprint = VehicleBlueprint(partition.primaryInstance)
-      ModifyLandVehicleBlueprint(vehicleBlueprint, config)
-    end
-  end
+  VehicleConfigRunner.Run(VEHICLE_CONFIG, ModifyLandVehicleBlueprint)
 end)
 
 function ModifyLandVehicleBlueprint(vehicleBlueprint, config)
