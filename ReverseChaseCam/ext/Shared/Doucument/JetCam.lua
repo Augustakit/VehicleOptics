@@ -1,16 +1,11 @@
 local ConnectionHelper = require('__shared/ConnectionHelper')
 local log = require('__shared/Logger')
 
+local VehicleConfigRunner = require('__shared/VehicleConfigRunner')
 local VEHICLE_CONFIG = require('__shared/Config/JetConfig')
 
 Events:Subscribe('Level:RegisterEntityResources', function()
-  for _, config in pairs(VEHICLE_CONFIG) do
-    local partition = ResourceManager:FindDatabasePartition(config.PARTITION_GUID)
-    if partition ~= nil then
-      local vehicleBlueprint = VehicleBlueprint(partition.primaryInstance)
-      ModifyJetBluelog(vehicleBlueprint, config)
-    end
-  end
+  VehicleConfigRunner.Run(VEHICLE_CONFIG, ModifyJetBluelog)
 end)
 
 function ModifyJetBluelog(vehicleBlueprint, config)
