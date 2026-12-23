@@ -143,6 +143,12 @@ chinese  ← 中文注释代码 + 中文文档（蓝图改动与 main 完全一�
 - `screenshots/` —— 本 README 使用的游戏内截图。
 - `LICENSE` —— MIT 许可。
 
+### 代码结构：相机电路
+
+- **`ReverseChaseCam`**：`ext/Shared/Config/*.lua` 是纯载具配置，`ext/Shared/Doucument/*Cam.lua` 是电路逻辑，`ext/Shared/VehicleConfigRunner.lua` 是共享的注册期循环。
+- **`VehicleOptics_RCC` / `VehicleOptics_PUC`**：`ext/Shared/camera/config/*.lua` 是配置，`ext/Shared/camera/circuit/*.lua` 是电路，`ext/Shared/camera/VehicleConfigRunner.lua` 是共享循环，`ext/Shared/thermal.lua` 是热成像子系统。
+- `VehicleConfigRunner.Run(configs, modifier)` 遍历配置表、查找每个载具分区、创建 `VehicleBlueprint`，再调用该车系的 `Modify…` 函数。它只去掉复制粘贴的循环，配置键、蓝图修改和运行顺序都不变。
+
 ---
 
 ## v1.1.0 更新内容
@@ -154,6 +160,7 @@ chinese  ← 中文注释代码 + 中文文档（蓝图改动与 main 完全一�
 - F35B 键位按流派统一：PUC 家族 = 仅 C 键；RCC 家族 = 仅右键翻转（准星门保留）
 - 全部相机电路的 `SimpleCrosshair` 空值守卫（没有公共分区的图不再炸注册回调）
 - 修复翻译批次引入的回归（`VehicleBlueprint` 查找恢复）、清理死代码
+- 新增共享 `VehicleConfigRunner`，统一三套相机模组的注册期循环（ReverseChaseCam 7 段、VehicleOptics_RCC 7 段、VehicleOptics_PUC 6 段）；不改蓝图和行为
 - 本版本 `ENABLE_LOGS` 为**开启**状态便于验收——每个脚本头部把 `local ENABLE_LOGS = false` 即可静默。
 
 ---
